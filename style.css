@@ -1,0 +1,811 @@
+/* 
+  The Daily Roast Cafe — Presentation Stylesheet
+  Design Philosophy: Warm, Cozy, Minimalist, Clean Grid Layout.
+  CRITICAL: Flat Design. Absolutely NO animations, transitions, glows, or shadows.
+*/
+
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+/* --- Custom CSS Variables --- */
+:root {
+  --primary-color: #3E2723;   /* Dark Coffee */
+  --secondary-color: #FFF8E1; /* Cream/Milk */
+  --accent-color: #D4AF37;    /* Warm Gold */
+  --text-color: #212121;      /* Charcoal Text */
+  --bg-light: #FFFFFF;        /* Crisp White */
+  --border-dark: #3E2723;     /* Dark Coffee Border */
+  --border-light: #E5DEC9;    /* Fine Light Border */
+  --font-headings: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --container-width: 1100px;
+}
+
+/* --- Base Resets & Global Styles --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-light);
+  color: var(--text-color);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4 {
+  font-family: var(--font-headings);
+  color: var(--primary-color);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 2.25rem;
+  margin-bottom: 2rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Layout Utility Classes --- */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.section-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 700;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.section-badge.badge-dark {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* --- Button Component --- */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+}
+
+.btn-accent {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  border-color: var(--accent-color);
+}
+
+.btn-accent:hover {
+  background-color: transparent;
+  color: var(--accent-color);
+}
+
+/* --- Header & Navigation --- */
+.header {
+  background-color: var(--primary-color);
+  border-bottom: 2px solid var(--secondary-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4.5rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-img {
+  height: 2.25rem;
+  width: 2.25rem;
+  object-fit: contain;
+  border: 1px solid var(--secondary-color);
+  background-color: var(--secondary-color);
+}
+
+.logo-text {
+  font-family: var(--font-headings);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+.nav-desktop .nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-desktop .nav-links a {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--secondary-color);
+  border-bottom: 1px solid transparent;
+}
+
+.nav-desktop .nav-links a:hover {
+  border-bottom-color: var(--accent-color);
+}
+
+/* Mobile Menu Toggle Button (Hamburger) */
+.mobile-nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--secondary-color);
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 0.6rem;
+  cursor: pointer;
+}
+
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--secondary-color);
+}
+
+/* Mobile Menu Panel */
+.nav-mobile {
+  display: none;
+  background-color: var(--primary-color);
+  border-bottom: 2px solid var(--secondary-color);
+  width: 100%;
+  position: fixed;
+  top: 4.5rem;
+  left: 0;
+  z-index: 99;
+}
+
+.nav-mobile.active {
+  display: block;
+}
+
+.nav-mobile-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.nav-mobile-links li {
+  margin-bottom: 1rem;
+}
+
+.nav-mobile-links li:last-child {
+  margin-bottom: 0;
+}
+
+.nav-mobile-links a {
+  font-family: var(--font-headings);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+  display: block;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 6rem 0;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-content {
+  text-align: left;
+}
+
+.hero-title {
+  color: var(--secondary-color);
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  font-size: 1.125rem;
+  font-weight: 300;
+  color: #E0D4C3;
+  margin-bottom: 2.5rem;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.hero-image-wrapper {
+  border: 2px solid var(--secondary-color);
+  padding: 0.5rem;
+  background-color: transparent;
+}
+
+.hero-img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- Our Speciality Section --- */
+.speciality-section {
+  padding: 6rem 0;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.speciality-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.speciality-content {
+  border-left: 3px solid var(--accent-color);
+  padding-left: 2rem;
+}
+
+.speciality-text {
+  font-size: 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-color);
+}
+
+.speciality-image-wrapper {
+  border: 2px solid var(--border-dark);
+  padding: 0.5rem;
+  background-color: var(--secondary-color);
+}
+
+.speciality-img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  display: block;
+}
+
+/* --- The Highlight Menu Section --- */
+.menu-section {
+  background-color: var(--secondary-color);
+  padding: 6rem 0;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.section-title {
+  font-family: var(--font-headings);
+  margin-bottom: 3.5rem;
+  text-transform: capitalize;
+}
+
+.menu-banner-wrapper {
+  width: 100%;
+  border: 2px solid var(--border-dark);
+  padding: 0.5rem;
+  background-color: var(--bg-light);
+  margin-bottom: 3.5rem;
+}
+
+.menu-banner-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+}
+
+.menu-column {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-dark);
+  padding: 2.5rem 2rem;
+}
+
+.menu-column-title {
+  border-bottom: 2px solid var(--border-dark);
+  padding-bottom: 0.75rem;
+  margin-bottom: 2rem;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.menu-item {
+  margin-bottom: 2rem;
+}
+
+.menu-item:last-child {
+  margin-bottom: 0;
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.5rem;
+}
+
+.menu-item-name {
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--primary-color);
+}
+
+.menu-item-price {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--accent-color);
+  border-bottom: 1px dotted var(--accent-color);
+  padding-bottom: 2px;
+}
+
+.menu-item-description {
+  font-size: 0.9375rem;
+  color: #616161;
+  line-height: 1.5;
+}
+
+/* --- Cafe Timings & Vibes Section --- */
+.timings-section {
+  padding: 6rem 0;
+  background-color: var(--bg-light);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.timings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+}
+
+.timings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.timings-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 0.75rem;
+}
+
+.timings-row .day {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.timings-row .time {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.vibe-check-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.vibe-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.checkmark-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+  font-size: 0.8rem;
+  font-weight: bold;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.vibe-text {
+  font-size: 1.0625rem;
+  color: var(--text-color);
+}
+
+/* --- Contact Section (Centered Horizontal Cards, No Maps) --- */
+.contact-section {
+  background-color: var(--secondary-color);
+  padding: 6rem 0;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.contact-cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.contact-card {
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-dark);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.contact-card-icon {
+  font-size: 2.25rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.contact-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: #795548;
+  margin-bottom: 0.75rem;
+}
+
+.contact-card-value {
+  font-size: 1.0625rem;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.contact-link {
+  color: var(--primary-color);
+  font-weight: 600;
+  border-bottom: 1px solid var(--primary-color);
+}
+
+.contact-link:hover {
+  color: var(--accent-color);
+  border-bottom-color: var(--accent-color);
+}
+
+/* --- Footer & Socials --- */
+.footer {
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+  padding: 4rem 0 3rem 0;
+  text-align: center;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.footer-brand {
+  font-family: var(--font-headings);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--secondary-color);
+}
+
+.footer-socials {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.social-icon-link {
+  color: var(--secondary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--secondary-color);
+  padding: 0.6rem;
+}
+
+.social-icon-link:hover {
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+}
+
+.social-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+}
+
+.footer-copyright {
+  font-size: 0.8125rem;
+  color: #BCAAA4;
+}
+
+/* --- Bestseller Badge in Menu --- */
+.menu-bestseller-badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  background-color: var(--accent-color);
+  padding: 0.15rem 0.4rem;
+  margin-left: 0.5rem;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+}
+
+/* --- Tailwind Utility Mappings for Horizontal Scroll --- */
+.flex {
+  display: flex;
+}
+.overflow-x-auto {
+  overflow-x: auto;
+}
+.snap-x {
+  scroll-snap-type: x mandatory;
+}
+.snap-mandatory {
+  scroll-snap-type: x mandatory;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+
+/* --- Testimonials Section --- */
+.testimonials-section {
+  background-color: var(--secondary-color);
+  padding: 6rem 0;
+  border-bottom: 2px solid var(--border-dark);
+}
+
+.testimonial-card {
+  flex: 0 0 300px;
+  min-width: 300px;
+  scroll-snap-align: start;
+  background-color: var(--bg-light);
+  border: 1px solid var(--border-dark);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.testimonial-text {
+  font-family: var(--font-headings);
+  font-size: 1.125rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-color);
+  margin-bottom: 2rem;
+}
+
+.testimonial-footer {
+  margin-top: auto;
+}
+
+.stars-row {
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.15em;
+}
+
+.testimonial-author {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #795548;
+}
+
+/* Testimonials Scroll Track Scrollbar / Sliding Bar styling */
+.testimonials-scroll-track::-webkit-scrollbar {
+  height: 6px;
+}
+
+.testimonials-scroll-track::-webkit-scrollbar-track {
+  background: var(--border-light);
+}
+
+.testimonials-scroll-track::-webkit-scrollbar-thumb {
+  background-color: var(--primary-color);
+}
+
+.testimonials-scroll-track::-webkit-scrollbar-thumb:hover {
+  background-color: var(--accent-color);
+}
+
+.testimonials-scroll-track {
+  scrollbar-color: var(--primary-color) var(--border-light);
+  scrollbar-width: thin;
+  padding-bottom: 2rem !important; /* Elegant space for the sliding bar */
+}
+
+@media (min-width: 768px) {
+  .testimonial-card {
+    flex: 0 0 350px;
+    min-width: 350px;
+  }
+}
+
+/* --- Responsive Media Queries --- */
+
+@media (max-width: 992px) {
+  h1 {
+    font-size: 2.5rem;
+  }
+
+  .hero-grid {
+    gap: 2rem;
+  }
+
+  .speciality-grid {
+    gap: 2rem;
+  }
+
+  .contact-cards-container {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Layout adjustments */
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .hero-image-wrapper {
+    order: -1; /* Image appears first on mobile hero */
+  }
+
+  .hero-img {
+    height: 300px;
+  }
+
+  .speciality-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .speciality-img {
+    height: 280px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .menu-banner-img {
+    height: 220px;
+  }
+
+  .timings-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .contact-cards-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  /* Navigation adjustments */
+  .nav-desktop {
+    display: none;
+  }
+
+  .mobile-nav-toggle {
+    display: flex;
+  }
+
+  /* Padding adjustments */
+  .hero-section {
+    padding: 4rem 0;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .speciality-section,
+  .menu-section,
+  .timings-section,
+  .contact-section {
+    padding: 4rem 0;
+  }
+}
